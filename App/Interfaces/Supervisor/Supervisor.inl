@@ -79,6 +79,7 @@ namespace app {
             if (status.counter != this->_m_runtime->last_beat) {
                 this->_m_runtime->last_beat = status.counter;
                 this->_m_runtime->missed    = 0;
+                log_info_("Task '%s' is running correctly", this->_tasks[i].name);
             }
             else {
                 // corrupted task

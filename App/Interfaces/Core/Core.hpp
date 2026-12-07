@@ -30,8 +30,8 @@ namespace app {
         CommunicationInterface _comm = {};
 
       public:
-        static TaskStackType stack[STACK_SIZE];
-        static StaticTask    tcb;
+        inline static TaskStackType stack[STACK_SIZE];
+        inline static StaticTask    tcb;
 
         [[noreturn]]
         static Void entry(Void*) noexcept;
