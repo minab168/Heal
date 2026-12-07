@@ -5,7 +5,8 @@
 
 
 
-extern "C" Void app_main() {
+extern "C"
+Void app_main() {
 
     mut supervisor = app::Supervisor(task_table);
 

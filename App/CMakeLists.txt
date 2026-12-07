@@ -1,5 +1,5 @@
 idf_component_register(
-    SRC_DIRS     "Sources/Core" "Sources/Supervisor"
+    SRC_DIRS     ""
     INCLUDE_DIRS "Interfaces"
     REQUIRES     Contribs Common
 )

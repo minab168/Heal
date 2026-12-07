@@ -58,6 +58,11 @@ namespace sys {
     inline Void delayTask(const Size ms) {
         return vTaskDelay(pdMS_TO_TICKS(ms));
     }
+
+
+    inline U32 nowMs() {
+        return xTaskGetTickCount() * portTICK_PERIOD_MS;
+    }
 }
 
 #endif // COMMON_SYSTEM_HPP

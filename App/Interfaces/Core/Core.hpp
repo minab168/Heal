@@ -11,8 +11,9 @@
  */
 
 
-#ifndef APP_CORE_INTERFACE_CORE_HPP_
-#define APP_CORE_INTERFACE_CORE_HPP_
+#ifndef APP_INTERFACE_CORE_CORE_HPP_
+#define APP_INTERFACE_CORE_CORE_HPP_
+
 
 #include "System.hpp"
 #include "Communication/Interface.hpp"
@@ -39,4 +40,7 @@ namespace app {
     };
 }
 
-#endif // APP_CORE_INTERFACE_CORE_HPP_
+
+#include "Core.inl"
+
+#endif // APP_INTERFACE_CORE_CORE_HPP_

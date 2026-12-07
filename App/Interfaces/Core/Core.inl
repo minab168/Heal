@@ -2,17 +2,24 @@
  * ============================================================================
  * @file       Core
  * @brief      ${DESCRIPTION}
- * 
+ *
  * Part of the My Project
- * 
+ *
  * @author     emad
  * @date       2026-11-17
  * ============================================================================
  */
 
 
+#ifndef APP_INTERFACE_CORE_CORE_INL
+#define APP_INTERFACE_CORE_CORE_INL
 
-#include "Common/Base/Interface/Lang.hpp"
+
+#if !defined(APP_INTERFACE_CORE_CORE_HPP_)
+    #error "Do not include this file directly"
+#endif
+
+
 #include "Common/Operations/BitField.hpp"
 #include "Core/Core.hpp"
 #include "Shared/Task.hpp"
@@ -34,3 +41,7 @@ namespace app {
         }
     }
 }
+
+
+
+#endif // APP_INTERFACE_CORE_CORE_INL

@@ -38,14 +38,15 @@ constexpr size_t taskIdx(TaskIds id) { return static_cast<Size>(id); }
 
 constexpr TaskInfo task_table[NUMBER_OF_TASKS] = {
     {
-        .name        = "core",
-        .id          = static_cast<U8>(TaskIds::Core),
-        .stack_size  = 2048,
-        .priority    = TaskPriority::Lowest,
-        .wait_period = 1000,
-        .task_stack  = Core<2048>::stack,
-        .tcb         = &Core<2048>::tcb,
-        .entry       = Core<2048>::entry
+        .name           = "core",
+        .id             = static_cast<U8>(TaskIds::Core),
+        .stack_size     = 2048,
+        .priority       = TaskPriority::Lowest,
+        .init_timeout   = 1000,
+        .period_timeout = 1000,
+        .task_stack     = Core<2048>::stack,
+        .tcb            = &Core<2048>::tcb,
+        .entry          = Core<2048>::entry
     }
 };
 
@@ -55,7 +56,10 @@ constexpr bool idsMatch() {
     return true;
 }
 
+// static checks to ensure correct TaskId
 SURE_STATIC_ASSERT(sizeof(task_table) / sizeof(task_table[0]) == NUMBER_OF_TASKS, "table must follow TaskId");
+
+// static checks to all ids matches
 SURE_STATIC_ASSERT(idsMatch(), "table order must follow TaskId");
 
 #endif // MAIN_TASKS_HPP_

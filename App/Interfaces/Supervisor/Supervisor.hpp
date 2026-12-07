@@ -11,8 +11,8 @@
  */
 
 
-#ifndef APP_SUPERVISOR_INTERFACE_SUPERVISOR_HH_
-#define APP_SUPERVISOR_INTERFACE_SUPERVISOR_HH_
+#ifndef APP_INTERFACE_SUPERVISOR_SUPERVISOR_HPP_
+#define APP_INTERFACE_SUPERVISOR_SUPERVISOR_HPP_
 
 #include "Common/Types/Array.hpp"
 #include "Common/Types/Primitives/Inc.hpp"
@@ -28,8 +28,8 @@ namespace app {
     template<Size NUM_OF_TASKS>
     class Supervisor {
         const TaskInfo (&_tasks)[NUM_OF_TASKS] = {}; // TODO: Change it to sure::Array
-        TaskStatus     _status_map[NUM_OF_TASKS] = {};
-        TaskHandle     _handle_map[NUM_OF_TASKS] = {};
+        TaskStatus     _m_status[NUM_OF_TASKS] = {};
+        TaskRuntime    _m_runtime[NUM_OF_TASKS] = {};
 
         Void _initializeTasks() noexcept;
 
@@ -47,4 +47,6 @@ namespace app {
     };
 }
 
-#endif // APP_SUPERVISOR_INTERFACE_SUPERVISOR_HH_
+#include "Supervisor.inl"
+
+#endif // APP_INTERFACE_SUPERVISOR_SUPERVISOR_HPP_
