@@ -77,11 +77,11 @@ namespace app {
 
             // log_info_("%u, %u, %llu", now_ms, runtime.next_check_ms, task.period_timeout);
 
-            if (now_ms - runtime.next_check_ms < task.period_timeout) continue;
+            if (runtime.next_check_ms - now_ms < task.period_timeout) continue;
 
             if (status.counter != runtime.last_beat) {
                 runtime.last_beat = status.counter;
-                runtime.missed   = 0;
+                runtime.missed    = 0;
                 log_info_("Task '%s' is running correctly", task.name);
             }
             else {
@@ -95,6 +95,7 @@ namespace app {
 
     template<Size NUM_OF_TASKS>
     Void Supervisor<NUM_OF_TASKS>::_feedWatchdog() noexcept {
+        delayTask(100);
         // ...
     }
 
