@@ -36,9 +36,9 @@ namespace app::task {
         mut& self = static_cast<DerivedT&>(*this);
 
         // this->m_health.starting();
-        if (!self.init()) {
+        if (self.init().is_err()) {
             // m_health.fault();
-            loop { delayTask(portMAX_DELAY); }
+            loop { delayTask(MAX_DELAY_MS); }
         }
 
         // this->m_health.ready();

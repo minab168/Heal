@@ -17,6 +17,7 @@
 
 #include "fixed_string.hpp"
 #include "health.hpp"
+#include "status.hpp"
 #include "system.hpp"
 #include "Common/Traits/Base.hpp"
 #include "Common/Utils/Check.hpp"
@@ -87,8 +88,10 @@ namespace app::task {
 
     template<typename D>
     concept TaskLogic = requires(D& d) {
-        { d.init() } -> SameAs<Bool>;
-        d.step();
+        { d.init() } -> SameAs<Status>;
+        requires noexcept(d.init());
+        { d.step() } -> SameAs<Status>;
+        requires noexcept(d.step());
     };
 
 
