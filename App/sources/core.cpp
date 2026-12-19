@@ -24,11 +24,14 @@ namespace app::core {
     }
 
 
-    void Core::step() & noexcept {
+    Status Core::step() & noexcept {
         this->_comm.try_send(CommFrame());
+
+        delayTask(100);
+        return STATUS_OK;
     }
 
-    bool Core::init() & noexcept {
-        return true;
+    Status Core::init() & noexcept {
+        return STATUS_OK;
     }
 }

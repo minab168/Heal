@@ -16,6 +16,7 @@
 
 
 #include "system.hpp"
+#include "status.hpp"
 #include "communication/port.hpp"
 #include "shared/task.hpp"
 
@@ -39,9 +40,9 @@ namespace app::core {
       public:
         explicit Core(TaskCtx* ctx) noexcept;
 
-        Void step() & noexcept;
+        Status step() & noexcept;
 
-        Bool init() & noexcept;
+        Status init() & noexcept;
     };
 }
 

@@ -14,7 +14,7 @@
 #ifndef APP_COMMUNICATION_COMM_HPP_
 #define APP_COMMUNICATION_COMM_HPP_
 
-#include "system.hpp"
+#include "status.hpp"
 #include "communication/port.hpp"
 #include "shared/task.hpp"
 
@@ -36,9 +36,9 @@ namespace app::comm {
       public:
         explicit Communication(TaskCtx* ctx) noexcept;
 
-        Void step() & noexcept;
+        Status step() & noexcept;
 
-        Bool init() & noexcept;
+        Status init() & noexcept;
 
     };
 }

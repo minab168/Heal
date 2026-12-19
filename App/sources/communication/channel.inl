@@ -47,7 +47,7 @@ namespace app::comm {
 
     inline Status CommChannelSender::send(const CommFrame& frame, const U32 timeout_in_tick) noexcept {
         let res = xQueueSend(this->q_handle, &frame, timeout_in_tick);
-        CHECK_ELSE_RET_STATUS_FAIL(res == pdTRUE, Error::SendingFailure, "Failed to send frame into queue!");
+        CHECK_ELSE_RET_STATUS_FAIL(res == pdTRUE, FailKind::SendingFailure, "Failed to send frame into queue!");
         return STATUS_OK;
     }
 
@@ -58,15 +58,14 @@ namespace app::comm {
     }
 
 
-    inline Result<CommFrame, Error> CommChannelReceiver::recv(const U32 timeout_in_tick) noexcept {
+    inline Status CommChannelReceiver::recv(const U32 timeout_in_tick) noexcept {
+        if (!CHECK_IF_VALID_PTR(this->q_handle)) {
+            return STATUS_FAIL(FailKind::NotInitialized);
+        }
+
         mut frame = CommFrame();
-        let res = xQueueReceive(this->q_handle, &frame, timeout_in_tick);
-        CHECK_ELSE_RET(
-            res == pdTRUE,
-            (Result<CommFrame, Error>::err(Error::ReceivingFailure)),
-            "Failed to send frame into queue!"
-        );
-        return Result<CommFrame, Error>::ok(do_move(frame));
+        xQueueReceive(this->q_handle, &frame, timeout_in_tick);
+        return STATUS_OK;
     }
 }
 

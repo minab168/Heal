@@ -33,7 +33,7 @@ namespace app::comm {
 
         Status try_send(const CommFrame& f) noexcept;
 
-        Result<CommFrame, Error> try_recv() noexcept;
+        Status try_recv() noexcept;
     };
 }
 

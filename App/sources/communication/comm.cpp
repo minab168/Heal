@@ -12,7 +12,6 @@
 
 
 #include "communication/comm.hpp"
-
 #include "Common/Utils/Check.Result.hpp"
 
 
@@ -26,13 +25,20 @@ namespace app::comm {
     }
 
 
-    void Communication::step() & noexcept {
+    Status Communication::step() & noexcept {
         let res = this->_port.try_recv();
-        CHECK_RES_ELSE_RET_VOID(res, "A new message received from the core");
+        if (res.is_err() && do_move(res.error()).value_or_abort().kind() != FailKind::TimedOut) {
+            log_err_("A new message received from the core");
+            return STATUS_FAIL(FailKind::ReceivingFailure);
+        }
+
+        delayTask(100);
+        return STATUS_OK;
     }
 
-    bool Communication::init() & noexcept {
-        return true;
+    
+    Status Communication::init() & noexcept {
+        return STATUS_OK;
     }
 }
 

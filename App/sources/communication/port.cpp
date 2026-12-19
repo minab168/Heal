@@ -20,7 +20,7 @@ namespace app::comm {
     }
 
 
-    Result<CommFrame, Error> CommPort::try_recv() noexcept {
+    Status CommPort::try_recv() noexcept {
         return this->receiver.recv(0);
     }
 }

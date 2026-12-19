@@ -34,7 +34,7 @@ namespace app::comm {
     template<Size MAX_SIZE>
     class CommChannel: NoDefaultCopy {
         QueueHandle_t q_handle = nullptr;
-        U8            q_buffer[MAX_SIZE]{};
+        alignas(CommFrame) U8 q_buffer[MAX_SIZE * sizeof(CommFrame)]{};
         StaticQueue_t q_info{};
 
       public:
@@ -68,7 +68,7 @@ namespace app::comm {
 
         explicit CommChannelReceiver(QueueHandle_t h) noexcept: q_handle(h) {};
 
-        Result<CommFrame, Error> recv(U32 timeout_in_tick) noexcept;
+        Status recv(U32 timeout_in_tick) noexcept;
     };
 
 }
