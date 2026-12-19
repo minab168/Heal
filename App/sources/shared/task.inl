@@ -35,16 +35,16 @@ namespace app::task {
     Void SupervisedTask<DerivedT, STACK_SIZE, NAME>::run() noexcept {
         mut& self = static_cast<DerivedT&>(*this);
 
-        // this->m_health.starting();
+        this->m_health.starting();
         if (self.init().is_err()) {
-            // m_health.fault();
+            m_health.fault();
             loop { delayTask(MAX_DELAY_MS); }
         }
 
-        // this->m_health.ready();
+        this->m_health.ready();
         loop {
             self.step();
-            // this->m_health.beat();
+            this->m_health.beat();
         }
     }
 }
