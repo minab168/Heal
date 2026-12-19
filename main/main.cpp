@@ -2,6 +2,7 @@
 #include "Common/Types/Primitives/Inc.hpp"
 #include "supervisor/supervisor.hpp"
 #include "tasks.hpp"
+#include "Common/Utils/Assert.hpp"
 
 
 static CommChannel<32> core_comm_ch = {};
