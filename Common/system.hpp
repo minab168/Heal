@@ -27,6 +27,8 @@ namespace sys {
     using TickType      = TickType_t;
 
 
+    #define MAX_DELAY_MS 0xffffffffUL
+
 
     inline TaskHandle createTask(
         TaskFunction         task_entry,
