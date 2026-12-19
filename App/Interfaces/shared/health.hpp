@@ -14,10 +14,12 @@
 #ifndef APP_INTERFACES_SHARED_HEALTH_HPP_
 #define APP_INTERFACES_SHARED_HEALTH_HPP_
 
+#include "Common/Utils/Logging/Log.hpp"
+
 namespace app {
 
     class HealthReporter {
-
+      public:
         Void starting() noexcept {
             log_err_("HealthReporter::starting() is not implemented yet.");
         };
