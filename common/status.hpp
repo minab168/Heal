@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * @file       Error
+ * @file       status
  * @brief      ${DESCRIPTION}
  * 
  * Part of the My Project

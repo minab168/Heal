@@ -25,7 +25,7 @@ The current implementation does not yet fulfill the complete target architecture
 ## Repository layout
 
 - `App/` — application tasks, channels, and interfaces.
-- `Common/` — shared types and components.
+- `common` — shared types and components.
 - `Contribs/Sure/` — the header-only foundation library, included as a Git submodule.
 - `Drivers/` — device-driver components.
 - `Platform/` — hardware-access layer.
