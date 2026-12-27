@@ -12,7 +12,6 @@
 
 
 #include "communication/comm.hpp"
-#include "Common/Utils/Check.Result.hpp"
 
 
 namespace app::comm {

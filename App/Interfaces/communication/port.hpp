@@ -14,7 +14,7 @@
 #ifndef APP_COMMUNICATION_INTERFACE_INTERFACE_HPP_
 #define APP_COMMUNICATION_INTERFACE_INTERFACE_HPP_
 
-#include "system.hpp"
+// #include "system.hpp"
 #include "./channel.hpp"
 
 namespace app::comm {

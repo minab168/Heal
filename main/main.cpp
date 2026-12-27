@@ -1,5 +1,8 @@
 #include "Common/Base/Interface/Lang.hpp"
 #include "Common/Types/Primitives/Inc.hpp"
+#include "communication/channel.hpp"
+#include "communication/comm.hpp"
+#include "core/core.hpp"
 #include "supervisor/supervisor.hpp"
 
 

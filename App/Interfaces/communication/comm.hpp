@@ -14,7 +14,8 @@
 #ifndef APP_COMMUNICATION_COMM_HPP_
 #define APP_COMMUNICATION_COMM_HPP_
 
-#include "status.hpp"
+
+// #include "status.hpp"
 #include "communication/port.hpp"
 #include "shared/task.hpp"
 
