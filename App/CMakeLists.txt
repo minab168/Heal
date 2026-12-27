@@ -1,7 +1,7 @@
 idf_component_register(
     SRC_DIRS     "sources" "sources/communication"
     INCLUDE_DIRS "Interfaces"
-    REQUIRES     Contribs Common
+    REQUIRES     Contribs common
 )
 
 

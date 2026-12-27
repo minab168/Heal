@@ -18,6 +18,7 @@
 
 namespace app {
 
+
     class HealthReporter {
       public:
         Void starting() noexcept {
